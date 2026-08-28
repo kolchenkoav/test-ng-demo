@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="TestNGDemo Suite" verbose="1">
+
+    <test name="Demo tests">
+        <classes>
+            <class name="testNGdemo.FirstTest">
+                <methods>
+                    <include name="testFirst"/>
+                    <include name="testSecond"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Parameterized tests">
+        <parameter name="browser" value="chrome"/>
+        <parameter name="port" value="8080"/>
+        <classes>
+            <class name="testNGdemo.ParametersDemoTest"/>
+        </classes>
+    </test>
+
+    <test name="Parameterized tests 2">
+        <parameter name="port" value="3000"/>
+        <classes>
+            <class name="testNGdemo.ParametersDemoTest">
+                <methods>
+                    <include name="testAPI"/>
+                </methods>
+            </class>
+
+        </classes>
+    </test>
+
+</suite>
