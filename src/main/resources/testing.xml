@@ -13,6 +13,12 @@
         </classes>
     </test>
 
+    <test name="Asserts tests">
+        <classes>
+            <class name="testNGdemo.AssertsDemoTest"/>
+        </classes>
+    </test>
+
     <test name="Parameterized tests">
         <parameter name="browser" value="chrome"/>
         <parameter name="port" value="8080"/>
