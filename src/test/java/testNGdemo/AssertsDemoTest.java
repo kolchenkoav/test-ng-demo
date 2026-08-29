@@ -38,4 +38,19 @@ public class AssertsDemoTest {
         Assert.assertEquals(actual, expected, "The values do not match");
         System.out.printf("Good values from DataProvider: %s%n", actual);
     }
+
+    @DataProvider(name = "negativeValuesProvider")
+    public Object[][] negativeValuesProvider() {
+        return new Object[][]{
+                {"Hello", "Hi"},
+                {"200", "404"},
+                {"chrome", "firefox"}
+        };
+    }
+
+    @Test(dataProvider = "negativeValuesProvider")
+    public void testNegativeValuesFromProvider(String expected, String actual) {
+        Assert.assertNotEquals(actual, expected, "The values must not match");
+        System.out.printf("Good negative values from DataProvider: %s != %s%n", actual, expected);
+    }
 }
